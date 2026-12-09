@@ -1,4 +1,3 @@
-/** id ile eleman bulur; yoksa sessizce null döndürmek yerine anlaşılır bir hata fırlatır. */
 export function getEl<T extends HTMLElement = HTMLElement>(id: string): T {
   const element = document.getElementById(id);
   if (!element) {

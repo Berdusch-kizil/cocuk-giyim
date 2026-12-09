@@ -6,7 +6,6 @@
     <meta name="theme-color" content="#1f2547" />
     <title>Minik Moda | Çocuk Giyim</title>
 
-    <!-- Yazı tipleri: başlıklar Bricolage Grotesque, metinler Figtree (ikisi de Türkçe karakterleri destekler) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,13 +14,11 @@
     />
   </head>
   <body class="min-h-screen bg-bulut font-sans text-gece antialiased">
-    <!-- Sadık müşteri banner'ı buraya basılır (sayfanın en üstü) -->
     <div id="banner-root"></div>
 
     <header class="sticky top-0 z-30 bg-gece text-white">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
         <a href="/" class="flex items-center gap-3 font-display text-2xl font-extrabold tracking-tight">
-          <!-- Marka işareti: üç küçük kemer -->
           <svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true">
             <path d="M0 24V8a4 4 0 0 1 8 0v16z" class="fill-orkide" />
             <path d="M11 24V6a4 4 0 0 1 8 0v18z" class="fill-deniz" />
@@ -32,7 +29,7 @@
         <button
           id="cart-open"
           type="button"
-          class="relative rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-white ring-1 ring-white/30 transition hover:bg-white/20"
+          class="relative rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-white ring-1 ring-white/30 transition-colors hover:bg-white/20"
         >
           Sepet
           <span
@@ -43,40 +40,41 @@
       </div>
     </header>
 
-    <!-- Hero: koyu zemin, üç kemer (her biri bir kategoriye kısayol) -->
-    <section class="bg-gece text-white">
+    <section id="hero" class="overflow-hidden bg-gece text-white">
       <div class="mx-auto grid max-w-6xl items-end gap-10 px-4 pt-8 md:grid-cols-[1.1fr_1fr] md:pt-16">
-        <div class="pb-2 md:pb-20">
-          <h1 class="text-balance font-display text-[clamp(2.75rem,7vw,5.25rem)] font-extrabold leading-[0.96] tracking-tight">
+        <div class="pb-2 md:pb-20" data-hero-copy>
+          <h1 data-hero class="text-balance font-display text-[clamp(2.75rem,7vw,5.25rem)] font-extrabold leading-[0.96] tracking-tight">
             Bugün ne giyecekler?
           </h1>
-          <p class="mt-6 max-w-md text-lg leading-relaxed text-white/75">
+          <p data-hero class="mt-6 max-w-md text-lg leading-relaxed text-white/75">
             Kız, erkek ve bebek giyimi. Bedeni seçin, sepete ekleyin, siparişi WhatsApp'tan tamamlayın.
           </p>
-          <a
-            href="#koleksiyon"
-            class="mt-8 inline-flex rounded-full bg-tereyagi px-6 py-3 font-semibold text-gece transition hover:bg-white"
-          >Koleksiyonu gör</a>
+          <div data-hero class="mt-8">
+            <a
+              href="#koleksiyon"
+              data-hero-cta
+              class="inline-flex rounded-full bg-tereyagi px-6 py-3 font-semibold text-gece transition-colors hover:bg-white"
+            >Koleksiyonu gör</a>
+          </div>
         </div>
 
-        <div id="hero-arches" class="mx-auto flex w-full max-w-md items-end gap-3 md:max-w-none md:gap-4"></div>
+        <div id="hero-arches" data-hero-arches class="mx-auto flex w-full max-w-md items-end gap-3 md:max-w-none md:gap-4"></div>
       </div>
     </section>
 
     <main id="koleksiyon" class="mx-auto max-w-6xl scroll-mt-16 px-4 py-14">
-      <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+      <div data-reveal class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
         <h2 class="font-display text-3xl font-extrabold tracking-tight">Koleksiyon</h2>
         <p id="result-count" class="text-sm text-gece/70" aria-live="polite"></p>
       </div>
 
-      <nav id="category-filter" class="mb-10 flex flex-wrap gap-2" aria-label="Kategori filtresi"></nav>
+      <nav id="category-filter" data-reveal class="mb-10 flex flex-wrap gap-2" aria-label="Kategori filtresi"></nav>
 
       <div id="product-grid" class="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 lg:grid-cols-4"></div>
 
-      <!-- Gerçekten sıralı bir süreç olduğu için numaralı -->
       <section class="mt-24 border-t border-gece/10 pt-12" aria-labelledby="nasil-baslik">
-        <h2 id="nasil-baslik" class="font-display text-2xl font-extrabold tracking-tight">Nasıl sipariş verilir?</h2>
-        <ol class="mt-8 grid gap-8 md:grid-cols-3">
+        <h2 id="nasil-baslik" data-reveal class="font-display text-2xl font-extrabold tracking-tight">Nasıl sipariş verilir?</h2>
+        <ol data-reveal-stagger class="mt-8 grid gap-8 md:grid-cols-3">
           <li class="flex gap-4">
             <span class="grid size-10 shrink-0 place-items-center rounded-full bg-orkide font-display text-lg font-extrabold">1</span>
             <div>
@@ -103,18 +101,17 @@
     </main>
 
     <footer class="bg-gece text-white/80">
-      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-10 text-sm md:flex-row md:items-center md:justify-between">
+      <div data-reveal-stagger class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-10 text-sm md:flex-row md:items-center md:justify-between">
         <p class="font-display text-lg font-extrabold text-white">Minik Moda</p>
         <p>Siparişler WhatsApp üzerinden alınır. Üyelik veya ödeme bilgisi gerekmez.</p>
         <p class="text-white/60">Ürün görselleri yapay zekayla üretilmiştir.</p>
       </div>
     </footer>
 
-    <!-- Sepet çekmecesi -->
     <div
       id="cart-overlay"
       data-open="false"
-      class="pointer-events-none fixed inset-0 z-40 bg-gece/50 opacity-0 transition-opacity data-[open=true]:pointer-events-auto data-[open=true]:opacity-100"
+      class="pointer-events-none fixed inset-0 z-40 bg-gece/50 opacity-0 data-[open=true]:pointer-events-auto"
     ></div>
 
     <aside
@@ -122,7 +119,7 @@
       data-open="false"
       aria-hidden="true"
       aria-label="Sepet"
-      class="invisible fixed inset-y-0 right-0 z-50 flex w-full max-w-md translate-x-full flex-col rounded-l-3xl bg-bulut shadow-2xl transition-[transform,visibility] duration-300 data-[open=true]:visible data-[open=true]:translate-x-0"
+      class="invisible fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col rounded-l-3xl bg-bulut shadow-2xl data-[open=true]:visible"
     >
       <div class="flex items-center justify-between px-6 py-5">
         <h2 class="font-display text-2xl font-extrabold tracking-tight">Sepetim</h2>
@@ -159,7 +156,6 @@
       </div>
     </aside>
 
-    <!-- Bildirimler -->
     <div id="toast-root" class="pointer-events-none fixed bottom-4 left-1/2 z-[60] flex -translate-x-1/2 flex-col items-center gap-2"></div>
 
     <script type="module" src="/src/main.ts"></script>

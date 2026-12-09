@@ -1,49 +1,44 @@
 @import "tailwindcss";
 
-/*
-  RENK PALETİ ve YAZI TİPLERİ
-  Sitenin bütün renkleri buradaki 8 satırdan gelir.
-  Temayı değiştirmek için yalnızca bu satırlardaki #kodları değiştirmen yeterli.
-*/
 @theme static {
-  --color-gece: #1f2547;        /* koyu lacivert: yazılar, hero, alt bilgi */
-  --color-bulut: #f6f4fb;       /* sayfa zemini (çok açık lila-beyaz) */
-  --color-orkide: #c4a8f0;      /* Kız Çocuk rengi */
-  --color-deniz: #9ccbf2;       /* Erkek Çocuk rengi */
-  --color-tereyagi: #f5d76e;    /* Bebek rengi, banner ve rozet */
-  --color-cilek: #e8456f;       /* odak halkası ve hata çerçevesi */
-  --color-cilek-koyu: #b81e48;  /* hata yazısı (okunaklı koyu ton) */
-  --color-whatsapp: #0f7a40;    /* WhatsApp butonu */
+  --color-gece: #1f2547;
+  --color-bulut: #f6f4fb;
+  --color-orkide: #c4a8f0;
+  --color-deniz: #9ccbf2;
+  --color-tereyagi: #f5d76e;
+  --color-cilek: #e8456f;
+  --color-cilek-koyu: #b81e48;
+  --color-whatsapp: #0f7a40;
 
   --font-display: "Bricolage Grotesque", "Trebuchet MS", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
-  /* Tailwind v4 butonlarda el imlecini kapatır; geri açıyoruz. */
   button:not(:disabled) {
     cursor: pointer;
   }
 
-  /* Klavye ile gezenler için görünür odak halkası */
   :focus-visible {
     outline: 2px solid var(--color-cilek);
     outline-offset: 3px;
   }
 }
 
-/* Sayfa açılışında hero kemerleri alttan yükselir (tek seferlik). */
-@keyframes rise {
-  from { transform: translateY(2.5rem); opacity: 0; }
-  to { transform: none; opacity: 1; }
+@media (scripting: enabled) {
+  [data-hero],
+  [data-hero-arch],
+  [data-reveal],
+  [data-reveal-stagger] > * {
+    opacity: 0;
+  }
 }
 
-.arch-rise {
-  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 140ms);
+[data-hero-arches],
+[data-hero-copy] {
+  will-change: transform;
 }
 
-/* Bildirim (toast) altan hafifçe belirir. */
 @keyframes toast-in {
   from { transform: translateY(0.75rem); opacity: 0; }
   to { transform: none; opacity: 1; }
@@ -53,7 +48,6 @@
   animation: toast-in 0.25s ease-out both;
 }
 
-/* Beden seçilmeden "Sepete Ekle"ye basılınca beden alanını hafifçe titretir. */
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
   20%, 60% { transform: translateX(-6px); }
@@ -66,7 +60,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .shake,
-  .arch-rise,
   .toast-in {
     animation: none;
   }

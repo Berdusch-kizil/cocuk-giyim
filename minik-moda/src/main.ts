@@ -9,16 +9,16 @@ import { renderLoyaltyBanner } from './ui/banner';
 import { initCartDrawer } from './ui/cartDrawer';
 import { initCategoryFilter } from './ui/categoryFilter';
 import { initHeroArches } from './ui/heroArches';
+import { initHeroMotion } from './ui/heroMotion';
 import { bindProductGrid, renderProducts } from './ui/productGrid';
 import { showToast } from './ui/toast';
 import { getEl } from './utils/dom';
+import { revealOnView } from './utils/motion';
 
-// 1) Sayfa açılışında localStorage'daki flag okunur; varsa banner en üstte çıkar.
 if (isReturningCustomer()) {
   renderLoyaltyBanner(getEl('banner-root'));
 }
 
-// 2) Ürün listeleme + kategori filtreleme
 const grid = getEl('product-grid');
 const resultCount = getEl('result-count');
 
@@ -31,7 +31,6 @@ function showCategory(category: CategoryFilter): void {
 
 const markActiveCategory = initCategoryFilter(getEl('category-filter'), showCategory);
 
-// Hero'daki üç kemer: tıklanınca o kategoriyi açar
 initHeroArches(getEl('hero-arches'), showCategory);
 
 bindProductGrid(grid, (product, size) => {
@@ -39,7 +38,6 @@ bindProductGrid(grid, (product, size) => {
   showToast(`${product.name} (${size}) sepete eklendi`);
 });
 
-// 3) Sepet çekmecesi + "Siparişi Tamamla"
 function handleCheckout(): void {
   const items = getItems();
   if (items.length === 0) return;
@@ -47,13 +45,14 @@ function handleCheckout(): void {
   const message = buildOrderMessage(items, getTotal());
   const url = buildWhatsAppUrl(message);
 
-  // Flag, WhatsApp açılmadan hemen önce yazılır. Sayfa yenilenince banner çıkar.
   markAsReturningCustomer();
 
-  // Kullanıcı tıklamasının içinde çağrıldığı için açılır pencere engelleyicisine takılmaz.
   window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 initCartDrawer(handleCheckout);
 
 showCategory('all');
+
+initHeroMotion(getEl('hero'));
+revealOnView();
